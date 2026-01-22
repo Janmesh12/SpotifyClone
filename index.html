@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Now Playing Interface -->
+    <div id="nowPlayingModal" class="now-playing-modal hidden">
+        <div class="now-playing-container">
+            <button class="close-btn" onclick="closeNowPlaying()">
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            
+            <div class="now-playing-header">
+                <span>NOW PLAYING</span>
+            </div>
+
+            <div class="now-playing-content">
+                <div class="album-display">
+                    <img id="nowPlayingAlbum" src="https://via.placeholder.com/300" alt="Album Art" class="album-artwork">
+                </div>
+
+                <div class="song-details">
+                    <h1 id="nowPlayingTitle">Select a song</h1>
+                    <p id="nowPlayingArtist">Artist name</p>
+                    <div class="song-meta">
+                        <span id="nowPlayingGenre">Genre</span>
+                        <span>•</span>
+                        <span id="nowPlayingDuration">3:45</span>
+                    </div>
+                </div>
+
+                <div class="playback-progress">
+                    <span id="nowPlayingCurrentTime">0:00</span>
+                    <div class="progress-bar-large" id="progressBarLarge">
+                        <div class="progress-fill-large" id="progressFillLarge"></div>
+                    </div>
+                    <span id="nowPlayingDurationTime">3:45</span>
+                </div>
+
+                <div class="now-playing-controls">
+                    <button id="loopBtnModal" class="loop-btn-modal" onclick="toggleLoop()" title="Toggle Loop">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                    <button class="control-btn" onclick="previousSong()" title="Previous">
+                        <i class="fas fa-step-backward"></i>
+                    </button>
+                    <button class="play-btn-large" onclick="togglePlayPause()" title="Play/Pause">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="control-btn" onclick="nextSong()" title="Next">
+                        <i class="fas fa-step-forward"></i>
+                    </button>
+                    <button class="control-btn" onclick="stopSong()" title="Stop">
+                        <i class="fas fa-stop"></i>
+                    </button>
+                </div>
+
+                <div class="volume-section">
+                    <i class="fas fa-volume-up"></i>
+                    <input type="range" min="0" max="100" value="70" class="volume-slider-large">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fab fa-spotify"></i>
+                <span>Spotify</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-search"></i>
+                    <span>Search</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-compact-disc"></i>
+                    <span>Your Library</span>
+                </a>
+            </nav>
+
+            <div class="playlists">
+                <h3>Playlists</h3>
+                <div class="playlist-list">
+                    <a href="#" class="playlist-item">Liked Songs</a>
+                    <a href="#" class="playlist-item">Discover Weekly</a>
+                    <a href="#" class="playlist-item">Release Radar</a>
+                    <a href="#" class="playlist-item">New Music Daily</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="nav-btn"><i class="fas fa-chevron-left"></i></button>
+                    <button class="nav-btn"><i class="fas fa-chevron-right"></i></button>
+                    <div class="search-container">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" class="search-bar" placeholder="Search for songs or artists...">
+                        <div id="searchResults" class="search-results hidden"></div>
+                    </div>
+                </div>
+                <div class="user-profile">
+                    <i class="fas fa-user-circle"></i>
+                    <span>User</span>
+                </div>
+            </header>
+
+            <!-- Featured Section -->
+            <section class="featured-section">
+                <h2>Good Day! Let's play something</h2>
+                <div class="featured-grid">
+                    <div class="featured-card" onclick="playPlaylist('Liked Songs')">
+                        <div class="card-bg liked"></div>
+                        <h3>Liked Songs</h3>
+                        <p>245 songs</p>
+                    </div>
+                    <div class="featured-card" onclick="playPlaylist('Chill Vibes')">
+                        <div class="card-bg chill"></div>
+                        <h3>Chill Vibes</h3>
+                        <p>50 songs</p>
+                    </div>
+                    <div class="featured-card" onclick="playPlaylist('Workout Mix')">
+                        <div class="card-bg workout"></div>
+                        <h3>Workout Mix</h3>
+                        <p>80 songs</p>
+                    </div>
+                    <div class="featured-card" onclick="playPlaylist('Party Time')">
+                        <div class="card-bg party"></div>
+                        <h3>Party Time</h3>
+                        <p>120 songs</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recommended Tracks -->
+            <section class="recommended-section">
+                <h2>Recommended for You</h2>
+                <div class="tracks-grid" id="tracksGrid">
+                    <!-- Tracks will be dynamically loaded here -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Player -->
+    <footer class="player">
+        <div class="player-content">
+            <div class="now-playing">
+                <img src="https://via.placeholder.com/56?text=Album" alt="Album Art" class="album-art" id="albumArt">
+                <div class="song-info">
+                    <h4 id="current-song">Select a song</h4>
+                    <p id="current-artist">Artist name</p>
+                </div>
+                    <button class="expand-btn" onclick="openNowPlaying()" title="Open Now Playing">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                    </button>
+                    <button onclick="previousSong()" title="Previous">
+                        <i class="fas fa-step-backward"></i>
+                    </button>
+                    <button class="play-pause-btn" onclick="togglePlayPause()" title="Play/Pause">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button onclick="nextSong()" title="Next">
+                        <i class="fas fa-step-forward"></i>
+                    </button>
+                    <button onclick="stopSong()" title="Stop">
+                        <i class="fas fa-stop"></i>
+                    </button>
+                </div>
+                <div class="progress-bar">
+                    <span class="time" id="currentTime">0:00</span>
+                    <div class="progress-slider" id="progressSlider">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <span class="time" id="duration">3:45</span>
+                </div>
+            </div>
+
+            <div class="player-options">
+                <button title="Queue"><i class="fas fa-list"></i></button>
+                <button title="Devices"><i class="fas fa-laptop"></i></button>
+                <div class="volume-control">
+                    <i class="fas fa-volume-up"></i>
+                    <input type="range" min="0" max="100" value="70" class="volume-slider" title="Volume">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
